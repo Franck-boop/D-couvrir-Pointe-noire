@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Découvrir Pointe-Noire - Guide Interactif</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    }
+
+    /* Header */
+    .header {
+        background: linear-gradient(135deg, #1976d2, #0d47a1);
+        color: white;
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+    }
+
+    .logo {
+        font-size: 2rem;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+    }
+
+    .nav-menu a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-menu a:hover, .nav-menu a.active {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+    }
+
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: white;
+        margin: 3px 0;
+        transition: 0.3s;
+    }
+
+    /* Container */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .section.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #1976d2, #0d47a1);
+        color: white;
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0 20h100V0L50 15z" fill="rgba(255,255,255,0.1)"/></svg>') repeat-x;
+        opacity: 0.1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        opacity: 0.95;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: white;
+        color: #1976d2;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Featured Places */
+    .featured-section {
+        margin-bottom: 3rem;
+    }
+
+    .featured-section h2 {
+        text-align: center;
+        color: #1976d2;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .featured-card {
+        background: white;
+        border-radius: 20px;
+        padding: 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .featured-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-image {
+        height: 200px;
+        background: linear-gradient(135deg, #1976d2, #42a5f5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+    }
+
+    .card-content {
+        padding: 1.5rem;
+    }
+
+    .card-content h3 {
+        color: #1976d2;
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-content .category {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Categories Section */
+    .categories-section {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .categories-section h2 {
+        color: #1976d2;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .category-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem 1rem;
+        text-decoration: none;
+        color: #333;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border: 3px solid transparent;
+    }
+
+    .category-card:hover {
+        transform: translateY(-5px);
+        border-color: #1976d2;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .category-card i {
+        font-size: 2.5rem;
+        color: #1976d2;
+        margin-bottom: 1rem;
+    }
+
+    .category-card h3 {
+        color: #1976d2;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Map Section */
+    .map-section {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .map-controls {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .search-container {
+        flex: 1;
+        min-width: 250px;
+        position: relative;
+    }
+
+    .search-box {
+        width: 100%;
+        padding: 1rem 1rem 1rem 3rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 50px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .search-box:focus {
+        outline: none;
+        border-color: #1976d2;
+        box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+    }
+
+    .filter-buttons {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 0.7rem 1.5rem;
+        background: #f8f9fa;
+        border: 2px solid #e0e0e0;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+        background: #1976d2;
+        color: white;
+        border-color: #1976d2;
+        transform: translateY(-2px);
+    }
+
+    #map {
+        height: 500px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Places List */
+    .places-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .place-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+
+    .place-card:hover {
+        transform: translateY(-3px);
+        border-color: #1976d2;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .place-card h3 {
+        color: #1976d2;
+        margin-bottom: 0.5rem;
+    }
+
+    .place-card .category {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-bottom: 0.5rem;
+    }
+
+    /* About and Contact Sections */
+    .content-section {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .content-section h2 {
+        color: #1976d2;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .content-section p {
+        font-size: 1.1rem;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+        color: #666;
+    }
+
+    /* Contact Form */
+    .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: left;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #1976d2;
+        font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #1976d2;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #1976d2, #0d47a1);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(25, 118, 210, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            flex-direction: column;
+            padding: 1rem 0;
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        .hamburger {
+            display: flex;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+        }
+
+        .map-controls {
+            flex-direction: column;
+        }
+
+        .filter-buttons {
+            justify-content: center;
+        }
+
+        .container {
+            padding: 1rem;
+        }
+
+        .hero {
+            padding: 2rem 1rem;
+        }
+
+        .content-section {
+            padding: 2rem;
+        }
+    }
+
+    .loading {
+        text-align: center;
+        padding: 2rem;
+        color: #666;
+    }
+
+    /* API Key Notice */
+    .api-notice {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        color: #856404;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+    }
+</style>
+
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                Pointe-Noire Guide
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link active" data-section="accueil">Accueil</a></li>
+                <li><a href="#" class="nav-link" data-section="carte">Carte</a></li>
+                <li><a href="#" class="nav-link" data-section="lieux">Tous les Lieux</a></li>
+                <li><a href="#" class="nav-link" data-section="apropos">À Propos</a></li>
+                <li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+
+<div class="container">
+    <!-- Accueil Section -->
+    <section id="accueil" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Découvrez Pointe-Noire</h1>
+                <p>Explorez la capitale économique du Congo avec notre guide interactif. Trouvez facilement hôtels, restaurants, sites touristiques et services dans la ville.</p>
+                <a href="#" class="cta-button" onclick="showSection('carte')">
+                    <i class="fas fa-map"></i> Explorer la Carte
+                </a>
+            </div>
+        </div>
+
+        <!-- Featured Places -->
+        <div class="featured-section">
+            <h2>Lieux Vedettes</h2>
+            <div class="featured-grid" id="featuredPlaces">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-section">
+            <h2>Explorer par Catégorie</h2>
+            <div class="categories-grid">
+                <a href="#" class="category-card" onclick="showCategoryMap('hotels')">
+                    <i class="fas fa-bed"></i>
+                    <h3>Hôtels</h3>
+                    <p>Séjours confortables</p>
+                </a>
+                <a href="#" class="category-card" onclick="showCategoryMap('restaurants')">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Restaurants</h3>
+                    <p>Saveurs locales</p>
+                </a>
+                <a href="#" class="category-card" onclick="showCategoryMap('tourisme')">
+                    <i class="fas fa-camera"></i>
+                    <h3>Tourisme</h3>
+                    <p>Sites naturels</p>
+                </a>
+                <a href="#" class="category-card" onclick="showCategoryMap('culture')">
+                    <i class="fas fa-landmark"></i>
+                    <h3>Culture</h3>
+                    <p>Patrimoine historique</p>
+                </a>
+                <a href="#" class="category-card" onclick="showCategoryMap('divertissement')">
+                    <i class="fas fa-music"></i>
+                    <h3>Divertissement</h3>
+                    <p>Vie nocturne & loisirs</p>
+                </a>
+                <a href="#" class="category-card" onclick="showCategoryMap('services')">
+                    <i class="fas fa-hospital"></i>
+                    <h3>Services</h3>
+                    <p>Utilitaires & santé</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carte Section -->
+    <section id="carte" class="section">
+        <div class="map-section">
+            <h2 style="text-align: center; color: #1976d2; margin-bottom: 2rem; font-size: 2.5rem;">Carte Interactive</h2>
+            
+            <div class="api-notice">
+                <strong>Note :</strong> Pour utiliser Google Maps, remplacez "YOUR_GOOGLE_MAPS_API_KEY" dans le code par votre vraie clé API Google Maps. 
+                <a href="https://developers.google.com/maps/documentation/javascript/get-api-key" target="_blank">Obtenir une clé API</a>
+            </div>
+
+            <div class="map-controls">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-box" id="searchBox" placeholder="Rechercher un lieu...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterMap('all')">Tous</button>
+                    <button class="filter-btn" onclick="filterMap('hotels')">🏨 Hôtels</button>
+                    <button class="filter-btn" onclick="filterMap('restaurants')">🍽 Restaurants</button>
+                    <button class="filter-btn" onclick="filterMap('tourisme')">📸 Tourisme</button>
+                    <button class="filter-btn" onclick="filterMap('culture')">🏛 Culture</button>
+                    <button class="filter-btn" onclick="filterMap('divertissement')">🎵 Loisirs</button>
+                    <button class="filter-btn" onclick="filterMap('services')">🏥 Services</button>
+                </div>
+            </div>
+
+            <div id="map" class="loading">
+                <i class="fas fa-spinner fa-spin"></i><br>
+                Chargement de la carte...
+            </div>
+        </div>
+    </section>
+
+    <!-- Tous les Lieux Section -->
+    <section id="lieux" class="section">
+        <div class="content-section">
+            <h2>Tous les Lieux</h2>
+            <div class="map-controls">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-box" id="searchBoxList" placeholder="Rechercher un lieu...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterList('all')">Tous</button>
+                    <button class="filter-btn" onclick="filterList('hotels')">🏨 Hôtels</button>
+                    <button class="filter-btn" onclick="filterList('restaurants')">🍽 Restaurants</button>
+                    <button class="filter-btn" onclick="filterList('tourisme')">📸 Tourisme</button>
+                    <button class="filter-btn" onclick="filterList('culture')">🏛 Culture</button>
+                    <button class="filter-btn" onclick="filterList('divertissement')">🎵 Loisirs</button>
+                    <button class="filter-btn" onclick="filterList('services')">🏥 Services</button>
+                </div>
+            </div>
+            <div class="places-list" id="placesList">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- À Propos Section -->
+    <section id="apropos" class="section">
+        <div class="content-section">
+            <h2>À Propos</h2>
+            <p>Notre guide interactif de Pointe-Noire a été créé pour faciliter la découverte de cette magnifique ville, capitale économique de la République du Congo.</p>
+            <p>Que vous soyez touriste de passage ou résident cherchant de nouveaux endroits à explorer, notre plateforme vous offre un accès simple et rapide aux meilleures adresses de la ville.</p>
+            <p>De l'Élaïs Hôtel aux plages sauvages de la Côte Atlantique, en passant par les restaurants gastronomiques et les sites culturels emblématiques, découvrez tout ce que Pointe-Noire a à offrir.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="content-section">
+            <h2>Contactez-nous</h2>
+            <p>Une question ? Une suggestion d'amélioration ? N'hésitez pas à nous contacter !</p>
+            
+            <form class="contact-form" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Sujet</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Envoyer le Message
+                </button>
+            </form>
+
+            <div style="margin-top: 2rem; color: #666;">
+                <p><i class="fas fa-envelope"></i> info@pointe-noire-guide.cg</p>
+                <p><i class="fas fa-phone"></i> +242 06 123 45 67</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Données des lieux
+    const lieux = [
+        // Hôtels
+        {
+            id: 1,
+            nom: "Élaïs Hôtel",
+            categorie: "hotels",
+            lat: -4.7732,
+            lng: 11.8569,
+            description: "Hôtel de luxe emblématique de Pointe-Noire, offrant un service 5 étoiles avec vue sur l'océan Atlantique.",
+            photoUrl: "🏨",
+            vedette: true
+        },
+        {
+            id: 2,
+            nom: "Atlantic Palace",
+            categorie: "hotels",
+            lat: -4.7812,
+            lng: 11.8445,
+            description: "Hôtel moderne avec piscine, spa et centre de conférences en bord de mer.",
+            photoUrl: "🏨"
+        },
+        {
+            id: 3,
+            nom: "Villa Madiba",
+            categorie: "hotels",
+            lat: -4.7698,
+            lng: 11.8623,
+            description: "Villa de charme avec jardins tropicaux et restaurant gastronomique.",
+            photoUrl: "🏨"
+        },
+        {
+            id: 4,
+            nom: "Hôtel Palm Beach",
+            categorie: "hotels",
+            lat: -4.7856,
+            lng: 11.8456,
+            description: "Hôtel confortable avec accès direct à la plage et activités nautiques.",
+            photoUrl: "🏨"
+        },
+        {
+            id: 5,
+            nom: "L'Orchidée",
+            categorie: "hotels",
+            lat: -4.7745,
+            lng: 11.8534,
+            description: "Hôtel-boutique élégant au cœur de la ville avec décoration raffinée.",
+            photoUrl: "🏨"
+        },
+
+        // Restaurants
+        {
+            id: 6,
+            nom: "L'Arbalète",
+            categorie: "restaurants",
+            lat: -4.7723,
+            lng: 11.8578,
+            description: "Restaurant gastronomique français réputé pour sa cuisine raffinée et sa cave à vins.",
+            photoUrl: "🍽",
+            vedette: true
+        },
+        {
+            id: 7,
+            nom: "La Voile Blanche",
+            categorie: "restaurants",
+            lat: -4.7834,
+            lng: 11.8523,
+            description: "Restaurant de fruits de mer avec terrasse panoramique face à l'océan.",
+            photoUrl: "🍽"
+        },
+        {
+            id: 8,
+            nom: "Le Cercle",
+            categorie: "restaurants",
+            lat: -4.7756,
+            lng: 11.8612,
+            description: "Brasserie conviviale proposant une cuisine internationale et locale.",
+            photoUrl: "🍽"
+        },
+        {
+            id: 9,
+            nom: "Le Derrick",
+            categorie: "restaurants",
+            lat: -4.7689,
+            lng: 11.8567,
+            description: "Restaurant populaire spécialisé dans les grillades et la cuisine africaine.",
+            photoUrl: "🍽"
+        },
+        {
+            id: 10,
+            nom: "Jaipur",
+            categorie: "restaurants",
+            lat: -4.7798,
+            lng: 11.8445,
+            description: "Restaurant indien authentique avec épices importées et ambiance exotique.",
+            photoUrl: "🍽"
+        },
+
+        // Sites touristiques
+        {
+            id: 11,
+            nom: "Côte Sauvage",
+            categorie: "tourisme",
+            lat: -4.8234,
+            lng: 11.8123,
+            description: "Magnifique côte sauvage avec plages vierges et formations rocheuses spectaculaires.",
+            photoUrl: "🏖",
+            vedette: true
+        },
+        {
+            id: 12,
+            nom: "Plage de Pointe Indienne",
+            categorie: "tourisme",
+            lat: -4.8156,
+            lng: 11.8234,
+            description: "Plage paradisiaque avec sable fin, palmiers et eaux cristallines.",
+            photoUrl: "🏖"
+        },
+        {
+            id: 13,
+            nom: "Gorges de Diosso",
+            categorie: "tourisme",
+            lat: -4.7123,
+            lng: 11.9234,
+            description: "Site naturel exceptionnel avec canyons colorés sculptés par l'érosion.",
+            photoUrl: "🏞"
+        },
+        {
+            id: 14,
+            nom: "Parc National de Loango",
+            categorie: "tourisme",
+            lat: -4.6534,
+            lng: 11.9456,
+            description: "Parc national préservé avec faune sauvage, éléphants de mer et biodiversité unique.",
+            photoUrl: "🦁"
+        },
+        {
+            id: 15,
+            nom: "Sanctuaire de Tchimpounga",
+            categorie: "tourisme",
+            lat: -4.6789,
+            lng: 11.7234,
+            description: "Refuge pour chimpanzés orphelins, centre de conservation et d'éducation.",
+            photoUrl: "🐵"
+        },
+        {
+            id: 16,
+            nom: "Phare de Pointe-Noire",
+            categorie: "tourisme",
+            lat: -4.7945,
+            lng: 11.8712,
+            description: "Phare historique offrant une vue panoramique sur l'océan et la ville.",
+            photoUrl: "🗼",
+            vedette: true
+        },
+
+        // Culture et patrimoine
+        {
+            id: 17,
+            nom: "Musée du Cercle Africain",
+            categorie: "culture",
+            lat: -4.7734,
+            lng: 11.8556,
+            description: "Musée d'art et d'histoire présentant le patrimoine culturel congolais.",
+            photoUrl: "🏛",
+            vedette: true
+        },
+        {
+            id: 18,
+            nom: "Cathédrale Saint-Pierre-Apôtre",
+            categorie: "culture",
+            lat: -4.7723,
+            lng: 11.8545,
+            description: "Cathédrale emblématique de style colonial avec architecture remarquable.",
+            photoUrl: "⛪"
+        },
+        {
+            id: 19,
+            nom: "Église Saint-Christophe",
+            categorie: "culture",
+            lat: -4.7789,
+            lng: 11.8612,
+            description: "Église historique au cœur de la ville avec vitraux colorés.",
+            photoUrl: "⛪"
+        },
+        {
+            id: 20,
+            nom: "Grand Marché",
+            categorie: "culture",
+            lat: -4.7756,
+            lng: 11.8534,
+            description: "Marché traditionnel animé avec artisanat local, tissus et produits frais.",
+            photoUrl: "🏪"
+        },
+        {
+            id: 21,
+            nom: "Gare de Pointe-Noire",
+            categorie: "culture",
+            lat: -4.7612,
+            lng: 11.8434,
+            description: "Gare historique du chemin de fer Congo-Océan, monument du patrimoine industriel.",
+            photoUrl: "🚂"
+        },
+
+        // Divertissement
+        {
+            id: 22,
+            nom: "Mazra Club",
+            categorie: "divertissement",
+            lat: -4.7823,
+            lng: 11.8567,
+            description: "Club de nuit réputé avec DJ internationaux et ambiance festive.",
+            photoUrl: "🎵"
+        },
+        {
+            id: 23,
+            nom: "Jungle Bar",
+            categorie: "divertissement",
+            lat: -4.7789,
+            lng: 11.8445,
+            description: "Bar tropical avec cocktails exotiques et musique live.",
+            photoUrl: "🍹"
+        },
+        {
+            id: 24,
+            nom: "Casino de Pointe-Noire",
+            categorie: "divertissement",
+            lat: -4.7698,
+            lng: 11.8623,
+            description: "Casino moderne avec jeux de table, machines à sous et restaurant.",
+            photoUrl: "🎰"
+        },
+        {
+            id: 25,
+            nom: "Stade Municipal",
+            categorie: "divertissement",
+            lat: -4.7834,
+            lng: 11.8345,
+            description: "Stade principal pour les événements sportifs et culturels de la ville.",
+            photoUrl: "⚽"
+        },
+
+        // Services
+        {
+            id: 26,
+            nom: "Hôpital Régional",
+            categorie: "services",
+            lat: -4.7745,
+            lng: 11.8512,
+            description: "Hôpital principal avec services d'urgence 24h/24 et spécialités médicales.",
+            photoUrl: "🏥"
+        },
+        {
+            id: 27,
+            nom: "Port de Pointe-Noire",
+            categorie: "services",
+            lat: -4.7856,
+            lng: 11.8712,
+            description: "Port en eaux profondes, principal hub logistique d'Afrique centrale.",
+            photoUrl: "⚓"
+        },
+        {
+            id: 28,
+            nom: "Aéroport International",
+            categorie: "services",
+            lat: -4.8156,
+            lng: 11.8867,
+            description: "Aéroport Antonio Agostinho Neto, porte d'entrée internationale de la ville.",
+            photoUrl: "✈"
+        }
+    ];
+
+    // Variables globales
+    let map;
+    let markers = {};
+    let currentFilter = 'all';
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+        setupNavigation();
+        displayFeaturedPlaces();
+        displayAllPlaces();
+        setupSearch();
+    });
+
+    // Navigation
+    function setupNavigation() {
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                showSection(section);
+                
+                // Update active nav
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Close mobile menu
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+    }
+
+    function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // Show selected section
+        document.getElementById(sectionId).classList.add('active');
+        
+        // Initialize map if showing carte section
+        if (sectionId === 'carte' && !map) {
+            setTimeout(initMap, 100);
+        }
+    }
+
+    function toggleMenu() {
+        document.getElementById('nav-menu').classList.toggle('active');
+    }
+
+    // Google Maps functions
+    function initMap() {
+        const pointeNoire = { lat: -4.7732, lng: 11.8569 };
+        
+        map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 12,
+            center: pointeNoire,
+            styles: [
+                {
+                    featureType: "water",
+                    elementType: "geometry",
+                    stylers: [{ color: "#e3f2fd" }]
+                },
+                {
+                    featureType: "landscape",
+                    elementType: "geometry",
+                    stylers: [{ color: "#f5f5f5" }]
+                }
+            ]
+        });
+
+        // Add markers
+        lieux.forEach(lieu => {
+            addMarker(lieu);
+        });
+    }
+
+    function addMarker(lieu) {
+        const marker = new google.maps.Marker({
+            position: { lat: lieu.lat, lng: lieu.lng },
+            map: map,
+            title: lieu.nom,
+            icon: {
+                url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231976d2" width="30" height="30">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                `)
+            }
+        });
+
+        const infoWindow = new google.maps.InfoWindow({
+            content: `
+                <div style="max-width: 250px;">
+                    <h3 style="color: #1976d2; margin-bottom: 10px;">${lieu.nom}</h3>
+                    <div style="font-size: 2rem; margin-bottom: 10px;">${lieu.photoUrl}</div>
+                    <p style="margin-bottom: 10px;"><strong>Catégorie:</strong> ${getCategoryDisplayName(lieu.categorie)}</p>
+                    <p style="margin-bottom: 5px;">${lieu.description}</p>
+                </div>
+            `
+        });
+
+        marker.addListener('click', () => {
+            infoWindow.open(map, marker);
+        });
+
+        markers[lieu.id] = { marker: marker, lieu: lieu };
+    }
+
+    function getCategoryDisplayName(category) {
+        const names = {
+            'hotels': '🏨 Hôtels',
+            'restaurants': '🍽 Restaurants',
+            'tourisme': '📸 Tourisme',
+            'culture': '🏛 Culture',
+            'divertissement': '🎵 Divertissement',
+            'services': '🏥 Services'
+        };
+        return names[category] || category;
+    }
+
+    // Filter functions
+    function filterMap(category) {
+        currentFilter = category;
+        
+        // Update active button
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        // Show/hide markers
+        Object.values(markers).forEach(({ marker, lieu }) => {
+            if (category === 'all' || lieu.categorie === category) {
+                marker.setVisible(true);
+            } else {
+                marker.setVisible(false);
+            }
+        });
+    }
+
+    function filterList(category) {
+        // Update active button
+        const buttons = document.querySelectorAll('#lieux .filter-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Filter places
+        let filteredLieux;
+        if (category === 'all') {
+            filteredLieux = lieux;
+        } else {
+            filteredLieux = lieux.filter(lieu => lieu.categorie === category);
+        }
+
+        displayPlaces(filteredLieux, 'placesList');
+    }
+
+    // Display functions
+    function displayFeaturedPlaces() {
+        const featured = lieux.filter(lieu => lieu.vedette);
+        const container = document.getElementById('featuredPlaces');
+        
+        container.innerHTML = featured.map(lieu => `
+            <div class="featured-card" onclick="focusOnPlace(${lieu.id})">
+                <div class="card-image">${lieu.photoUrl}</div>
+                <div class="card-content">
+                    <div class="category">${getCategoryDisplayName(lieu.categorie)}</div>
+                    <h3>${lieu.nom}</h3>
+                    <p>${lieu.description}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function displayAllPlaces() {
+        displayPlaces(lieux, 'placesList');
+    }
+
+    function displayPlaces(placesToShow, containerId) {
+        const container = document.getElementById(containerId);
+        
+        container.innerHTML = placesToShow.map(lieu => `
+            <div class="place-card" onclick="focusOnPlace(${lieu.id})">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">${lieu.photoUrl}</div>
+                <div class="category">${getCategoryDisplayName(lieu.categorie)}</div>
+                <h3>${lieu.nom}</h3>
+                <p>${lieu.description}</p>
+            </div>
+        `).join('');
+    }
+
+    function focusOnPlace(placeId) {
+        const place = lieux.find(l => l.id === placeId);
+        if (place) {
+            showSection('carte');
+            
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelector('[data-section="carte"]').classList.add('active');
+            
+            setTimeout(() => {
+                if (!map) {
+                    initMap();
+                    setTimeout(() => {
+                        map.setCenter({ lat: place.lat, lng: place.lng });
+                        map.setZoom(15);
+                        if (markers[place.id]) {
+                            google.maps.event.trigger(markers[place.id].marker, 'click');
+                        }
+                    }, 1000);
+                } else {
+                    map.setCenter({ lat: place.lat, lng: place.lng });
+                    map.setZoom(15);
+                    if (markers[place.id]) {
+                        google.maps.event.trigger(markers[place.id].marker, 'click');
+                    }
+                }
+            }, 200);
+        }
+    }
+
+    function showCategoryMap(category) {
+        showSection('carte');
+        
+        // Update nav
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.querySelector('[data-section="carte"]').classList.add('active');
+        
+        setTimeout(() => {
+            if (!map) {
+                initMap();
+                setTimeout(() => filterMapByCategory(category), 1000);
+            } else {
+                filterMapByCategory(category);
+            }
+        }, 200);
+    }
+
+    function filterMapByCategory(category) {
+        // Update filter buttons
+        document.querySelectorAll('#carte .filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.textContent.includes(getCategoryDisplayName(category).split(' ')[1]) || 
+                (category === 'all' && btn.textContent === 'Tous')) {
+                btn.classList.add('active');
+            }
+        });
+
+        // Filter markers
+        Object.values(markers).forEach(({ marker, lieu }) => {
+            if (category === 'all' || lieu.categorie === category) {
+                marker.setVisible(true);
+            } else {
+                marker.setVisible(false);
+            }
+        });
+    }
+
+    // Search functionality
+    function setupSearch() {
+        const searchBoxMap = document.getElementById('searchBox');
+        const searchBoxList = document.getElementById('searchBoxList');
+        
+        searchBoxMap.addEventListener('input', function(e) {
+            searchPlaces(e.target.value, 'map');
+        });
+        
+        searchBoxList.addEventListener('input', function(e) {
+            searchPlaces(e.target.value, 'list');
+        });
+    }
+
+    function searchPlaces(searchTerm, context) {
+        const term = searchTerm.toLowerCase();
+        const filteredLieux = lieux.filter(lieu => 
+            lieu.nom.toLowerCase().includes(term) ||
+            lieu.description.toLowerCase().includes(term) ||
+            lieu.categorie.toLowerCase().includes(term)
+        );
+
+        if (context === 'map' && map) {
+            // Filter map markers
+            Object.values(markers).forEach(({ marker, lieu }) => {
+                const shouldShow = filteredLieux.some(f => f.id === lieu.id);
+                marker.setVisible(shouldShow);
+            });
+        } else if (context === 'list') {
+            // Filter list
+            displayPlaces(filteredLieux, 'placesList');
+        }
+    }
+
+    // Form submission
+    function submitForm(e) {
+        e.preventDefault();
+        alert('Merci pour votre message ! Nous vous répondrons bientôt.');
+        e.target.reset();
+    }
+
+    // Window load Google Maps
+    window.initMap = initMap;
+</script>
+
+<!-- Google Maps API - Remplacez YOUR_GOOGLE_MAPS_API_KEY par votre vraie clé -->
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap&libraries=geometry"></script>
+
+
+</body>
+</html>
